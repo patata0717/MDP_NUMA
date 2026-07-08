@@ -1,0 +1,2 @@
+15842 20712 selected cpu0
+15849 4782 selected cpu1

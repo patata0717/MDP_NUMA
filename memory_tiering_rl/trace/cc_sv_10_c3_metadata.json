@@ -1,0 +1,44 @@
+{
+  "input_file": "/home/patata0717/LINUX/gapbs/DR_Source/build/final_rl_sequence.txt",
+  "prefix": "cc_sv_10_c3",
+  "cores": 3,
+  "tid_policy": "top",
+  "all_tid_counts": [
+    {
+      "tid": 13461,
+      "count": 17585
+    },
+    {
+      "tid": 13469,
+      "count": 1575
+    },
+    {
+      "tid": 13470,
+      "count": 1469
+    }
+  ],
+  "selected_tids": [
+    13461,
+    13469,
+    13470
+  ],
+  "tid_to_cpu": {
+    "13461": 0,
+    "13469": 1,
+    "13470": 2
+  },
+  "sequence_length": 20629,
+  "unique_pages": 613,
+  "page_id_mode": "squashed_dense",
+  "active_misses_per_cpu": [
+    17585,
+    1575,
+    1469
+  ],
+  "missing_cpu_streams": [],
+  "output_files": [
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/cc_sv_10_c3_cpu0.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/cc_sv_10_c3_cpu1.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/cc_sv_10_c3_cpu2.txt"
+  ]
+}

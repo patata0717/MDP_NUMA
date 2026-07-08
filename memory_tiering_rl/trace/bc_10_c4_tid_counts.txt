@@ -1,0 +1,4 @@
+10995 17504 selected cpu0
+10997 1409 selected cpu2
+10998 1238 selected cpu3
+10996 1070 selected cpu1

@@ -1,0 +1,3 @@
+13461 17585 selected cpu0
+13469 1575 selected cpu1
+13470 1469 selected cpu2

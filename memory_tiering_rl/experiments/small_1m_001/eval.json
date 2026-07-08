@@ -1,0 +1,71 @@
+{
+  "analysis": {
+    "likely_reason": "The policy learned useful placement but is still reacting too aggressively to short-term hotness, producing more pingpong than greedy while remaining slightly behind greedy latency.",
+    "next_experiment": "Try a stability-focused run with a small cooldown or slightly stricter min_benefit, then compare whether pingpong falls without losing the no-migration latency gain.",
+    "what_got_worse": "PPO is still worse than greedy on avg_latency, and pingpong_per_migration is high at 0.202703, indicating unstable migration.",
+    "what_improved": "PPO beats no migration by 22.94%, so the policy learned useful memory tiering. PPO is close to greedy at -3.27%, which supports the node-level formulation."
+  },
+  "experiment": {
+    "capacity_per_node": 5,
+    "cpu0": "cpu0_ex.txt",
+    "cpu1": "cpu1_ex.txt",
+    "episode_len": null,
+    "experiment_dir": "/home/patata0717/LINUX/memory_tiering_rl/experiments/small_1m_001",
+    "model_zip": "/home/patata0717/LINUX/memory_tiering_rl/experiments/small_1m_001/model.zip",
+    "name": "small_1m_001",
+    "preset": "small",
+    "timesteps": 1000000,
+    "trace_csv": "/home/patata0717/LINUX/memory_tiering_rl/experiments/small_1m_001/migration_trace.csv",
+    "trace_log": "/home/patata0717/LINUX/memory_tiering_rl/experiments/small_1m_001/migration_trace.log",
+    "train_stdout_log": "/home/patata0717/LINUX/memory_tiering_rl/experiments/small_1m_001/train_stdout.log"
+  },
+  "greedy_benefit_baseline": {
+    "avg_latency": 24.183333,
+    "avg_masked_actions": 28.325,
+    "avg_valid_actions": 2.675,
+    "idle_ratio": 0.516667,
+    "invalid_count": 0.0,
+    "migration_count": 110.0,
+    "pingpong_count": 17.0,
+    "pingpong_per_migration": 0.154545,
+    "resource_busy_ratio": 0.408333,
+    "swap_count": 52.0,
+    "total_latency": 2902.0,
+    "total_reward": -72.55,
+    "upi_busy_ratio": 0.333333
+  },
+  "improvement_summary": {
+    "vs_greedy": -3.27,
+    "vs_no_migration": 22.94
+  },
+  "no_migration_baseline": {
+    "avg_latency": 32.408333,
+    "avg_masked_actions": 7.408333,
+    "avg_valid_actions": 23.591667,
+    "idle_ratio": 1.0,
+    "invalid_count": 0.0,
+    "migration_count": 0.0,
+    "pingpong_count": 0.0,
+    "pingpong_per_migration": 0.0,
+    "resource_busy_ratio": 0.0,
+    "swap_count": 0.0,
+    "total_latency": 3889.0,
+    "total_reward": -97.225,
+    "upi_busy_ratio": 0.0
+  },
+  "ppo_deterministic_evaluation": {
+    "avg_latency": 24.975,
+    "avg_masked_actions": 22.3,
+    "avg_valid_actions": 8.7,
+    "idle_ratio": 0.675,
+    "invalid_count": 0.0,
+    "migration_count": 74.0,
+    "pingpong_count": 15.0,
+    "pingpong_per_migration": 0.202703,
+    "resource_busy_ratio": 0.2,
+    "swap_count": 35.0,
+    "total_latency": 2997.0,
+    "total_reward": -74.925,
+    "upi_busy_ratio": 0.166667
+  }
+}

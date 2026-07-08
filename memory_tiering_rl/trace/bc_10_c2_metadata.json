@@ -1,0 +1,36 @@
+{
+  "input_file": "/home/patata0717/LINUX/gapbs/DR_Source/build/final_rl_sequence.txt",
+  "prefix": "bc_10_c2",
+  "cores": 2,
+  "tid_policy": "top",
+  "all_tid_counts": [
+    {
+      "tid": 10543,
+      "count": 18218
+    },
+    {
+      "tid": 10544,
+      "count": 2680
+    }
+  ],
+  "selected_tids": [
+    10543,
+    10544
+  ],
+  "tid_to_cpu": {
+    "10543": 0,
+    "10544": 1
+  },
+  "sequence_length": 20898,
+  "unique_pages": 624,
+  "page_id_mode": "squashed_dense",
+  "active_misses_per_cpu": [
+    18218,
+    2680
+  ],
+  "missing_cpu_streams": [],
+  "output_files": [
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bc_10_c2_cpu0.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bc_10_c2_cpu1.txt"
+  ]
+}

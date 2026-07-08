@@ -1,0 +1,2 @@
+10543 18218 selected cpu0
+10544 2680 selected cpu1

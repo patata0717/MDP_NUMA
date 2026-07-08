@@ -1,0 +1,54 @@
+# Large archives / downloaded packages
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+DynamoRIO-Linux-*.tar.gz
+
+# Disk images / VM files
+*.img
+*.qcow2
+*.iso
+*.raw
+
+# Build outputs
+*.o
+*.ko
+*.a
+*.so
+*.d
+*.cmd
+*.mod
+*.mod.c
+*.order
+*.symvers
+.tmp_versions/
+Module.symvers
+modules.order
+vmlinux
+bzImage
+System.map
+
+# Logs / results
+*.log
+*.out
+*.err
+logs/
+logs_node_level/
+results/
+results_cem/
+cem_runs/
+cem_runs_multitopo/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~

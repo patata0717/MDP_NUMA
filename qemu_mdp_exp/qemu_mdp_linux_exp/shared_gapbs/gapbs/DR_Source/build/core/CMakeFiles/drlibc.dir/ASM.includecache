@@ -1,0 +1,32 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/asm_defines.asm
+configure.h
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/configure.h
+
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/x86/x86_asm_defines.asm
+
+/home/patata0717/LINUX/gapbs/DR_Source/core/drlibc/drlibc_x86.asm
+../arch/asm_defines.asm
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/asm_defines.asm
+../arch/x86/x86_asm_defines.asm
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/x86/x86_asm_defines.asm
+include/syscall_mach.h
+/home/patata0717/LINUX/gapbs/DR_Source/core/drlibc/include/syscall_mach.h
+
+/home/patata0717/LINUX/gapbs/DR_Source/core/drlibc/drlibc_xarch.asm
+../arch/asm_defines.asm
+/home/patata0717/LINUX/gapbs/DR_Source/core/arch/asm_defines.asm
+
+/home/patata0717/LINUX/gapbs/DR_Source/core/unix/include/syscall_mach.h
+
+configure.h
+sys/types.h
+-
+

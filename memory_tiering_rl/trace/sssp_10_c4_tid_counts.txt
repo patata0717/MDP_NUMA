@@ -1,0 +1,4 @@
+16364 19825 selected cpu0
+16365 2327 selected cpu1
+16366 2137 selected cpu2
+16367 1976 selected cpu3

@@ -1,0 +1,2 @@
+16895 19250 selected cpu0
+16896 3545 selected cpu1

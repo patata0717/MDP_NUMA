@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory Tiering Waterlevel - small_1m_001</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #111827;
+    --panel2: #1f2937;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #93c5fd;
+    --border: #374151;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #020617;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .player {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+    align-items: start;
+  }
+  .image-panel, .side-panel, .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+  .image-panel { padding: 14px; }
+  #frameImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    background: white;
+  }
+  .controls {
+    margin-top: 14px;
+    padding: 14px;
+  }
+  .buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  button {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover { border-color: var(--accent); }
+  input[type="range"] { width: 100%; }
+  .row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin: 9px 0;
+  }
+  .side-panel {
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+  }
+  .metric {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  .metric:last-child { border-bottom: none; }
+  .label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 12px;
+  }
+  @media (max-width: 980px) {
+    .player { grid-template-columns: 1fr; }
+    .side-panel { position: static; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Memory Tiering Waterlevel - small_1m_001</h1></header>
+
+<div class="wrap">
+  <div class="player">
+    <div>
+      <div class="image-panel">
+        <img id="frameImg" src="" alt="waterlevel frame">
+      </div>
+
+      <div class="controls">
+        <div class="buttons">
+          <button id="firstBtn">⏮ First</button>
+          <button id="prevBtn">◀ Prev</button>
+          <button id="playBtn">▶ Play</button>
+          <button id="nextBtn">Next ▶</button>
+          <button id="lastBtn">Last ⏭</button>
+        </div>
+
+        <div class="row">
+          <label for="frameSlider">Frame</label>
+          <input id="frameSlider" type="range" min="0" max="0" value="0">
+        </div>
+
+        <div class="row">
+          <label for="speedSlider">Delay</label>
+          <input id="speedSlider" type="range" min="20" max="2000" step="20" value="160">
+        </div>
+
+        <div class="hint">
+          Keyboard shortcuts: Space = play/pause, ←/→ = previous/next frame.
+          Lower delay means faster playback.
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="metric"><div class="label">Frame</div><div class="value" id="frameValue"></div></div>
+      <div class="metric"><div class="label">Step</div><div class="value" id="stepValue"></div></div>
+      <div class="metric"><div class="label">Action</div><div class="value" id="actionValue"></div></div>
+      <div class="metric"><div class="label">Src → Dst</div><div class="value" id="srcDstValue"></div></div>
+      <div class="metric"><div class="label">Latency / Reward</div><div class="value" id="latRewardValue"></div></div>
+      <div class="metric"><div class="label">Waterlevels</div><div class="value" id="waterValue"></div></div>
+      <div class="metric"><div class="label">Node timers after</div><div class="value" id="timerValue"></div></div>
+      <div class="metric"><div class="label">UPI timer after</div><div class="value" id="upiValue"></div></div>
+      <div class="metric"><div class="label">Totals</div><div class="value" id="totalsValue"></div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const frames = [{"file": "frames/frame_000000.png", "frame": 0, "step": 1, "action": "MOVE: P0 5→0", "src": 5, "dst": 0, "page": 0, "victim": -1, "is_swap": false, "latency": 25.0, "reward": -0.625, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 0, 1], "waterlevels_after": [4, 4, 4, 5, 5, 3], "valid_action_count": 5, "migration_count_total": 1, "swap_count_total": 0, "pingpong_count_total": 0}, {"file": "frames/frame_000001.png", "frame": 1, "step": 3, "action": "MOVE: P1 3→0", "src": 3, "dst": 0, "page": 1, "victim": -1, "is_swap": false, "latency": 21.0, "reward": -0.525, "upi_timer_after": 0, "node_timers_after": [1, 0, 0, 1, 0, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 9, "migration_count_total": 2, "swap_count_total": 0, "pingpong_count_total": 0}, {"file": "frames/frame_000002.png", "frame": 2, "step": 5, "action": "SWAP: P2 1→0 + P15 0→1", "src": 1, "dst": 0, "page": 2, "victim": 15, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 1, 0, 0, 0, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 3, "migration_count_total": 4, "swap_count_total": 1, "pingpong_count_total": 0}, {"file": "frames/frame_000003.png", "frame": 3, "step": 8, "action": "SWAP: P3 5→0 + P16 0→5", "src": 5, "dst": 0, "page": 3, "victim": 16, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 0, 1], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 5, "migration_count_total": 6, "swap_count_total": 2, "pingpong_count_total": 0}, {"file": "frames/frame_000004.png", "frame": 4, "step": 10, "action": "SWAP: P4 4→0 + P24 0→4", "src": 4, "dst": 0, "page": 4, "victim": 24, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 9, "migration_count_total": 8, "swap_count_total": 3, "pingpong_count_total": 0}, {"file": "frames/frame_000005.png", "frame": 5, "step": 12, "action": "SWAP: P5 4→0 + P0 0→4", "src": 4, "dst": 0, "page": 5, "victim": 0, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 9, "migration_count_total": 10, "swap_count_total": 4, "pingpong_count_total": 0}, {"file": "frames/frame_000006.png", "frame": 6, "step": 14, "action": "SWAP: P6 1→4 + P0 4→1", "src": 1, "dst": 4, "page": 6, "victim": 0, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 7, "migration_count_total": 12, "swap_count_total": 5, "pingpong_count_total": 0}, {"file": "frames/frame_000007.png", "frame": 7, "step": 15, "action": "SWAP: P6 4→0 + P1 0→4", "src": 4, "dst": 0, "page": 6, "victim": 1, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 10, "migration_count_total": 14, "swap_count_total": 6, "pingpong_count_total": 0}, {"file": "frames/frame_000008.png", "frame": 8, "step": 17, "action": "SWAP: P12 1→4 + P1 4→1", "src": 1, "dst": 4, "page": 12, "victim": 1, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 8, "migration_count_total": 16, "swap_count_total": 7, "pingpong_count_total": 0}, {"file": "frames/frame_000009.png", "frame": 9, "step": 18, "action": "SWAP: P7 4→0 + P3 0→4", "src": 4, "dst": 0, "page": 7, "victim": 3, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 4, 4, 4, 5, 3], "valid_action_count": 10, "migration_count_total": 18, "swap_count_total": 8, "pingpong_count_total": 0}, {"file": "frames/frame_000010.png", "frame": 10, "step": 19, "action": "MOVE: P8 5→1", "src": 5, "dst": 1, "page": 8, "victim": -1, "is_swap": false, "latency": 17.0, "reward": -0.425, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 4, 4, 5, 2], "valid_action_count": 2, "migration_count_total": 19, "swap_count_total": 8, "pingpong_count_total": 0}, {"file": "frames/frame_000011.png", "frame": 11, "step": 20, "action": "SWAP: P13 1→4 + P3 4→1", "src": 1, "dst": 4, "page": 13, "victim": 3, "is_swap": true, "latency": 46.0, "reward": -1.15, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 4, 4, 5, 2], "valid_action_count": 12, "migration_count_total": 21, "swap_count_total": 9, "pingpong_count_total": 0}, {"file": "frames/frame_000012.png", "frame": 12, "step": 21, "action": "SWAP: P10 3→0 + P7 0→3", "src": 3, "dst": 0, "page": 10, "victim": 7, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 0, "node_timers_after": [1, 0, 0, 1, 0, 0], "waterlevels_after": [5, 5, 4, 4, 5, 2], "valid_action_count": 9, "migration_count_total": 23, "swap_count_total": 10, "pingpong_count_total": 0}, {"file": "frames/frame_000013.png", "frame": 13, "step": 23, "action": "MOVE: P7 3→2", "src": 3, "dst": 2, "page": 7, "victim": -1, "is_swap": false, "latency": 10.0, "reward": -0.25, "upi_timer_after": 0, "node_timers_after": [0, 0, 1, 1, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 5, "migration_count_total": 24, "swap_count_total": 10, "pingpong_count_total": 0}, {"file": "frames/frame_000014.png", "frame": 14, "step": 33, "action": "SWAP: P15 1→4 + P11 4→1", "src": 1, "dst": 4, "page": 15, "victim": 11, "is_swap": true, "latency": 27.0, "reward": -0.675, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 5, "migration_count_total": 26, "swap_count_total": 11, "pingpong_count_total": 0}, {"file": "frames/frame_000015.png", "frame": 15, "step": 34, "action": "SWAP: P0 1→4 + P12 4→1", "src": 1, "dst": 4, "page": 0, "victim": 12, "is_swap": true, "latency": 20.0, "reward": -0.5, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 5, "migration_count_total": 28, "swap_count_total": 12, "pingpong_count_total": 2}, {"file": "frames/frame_000016.png", "frame": 16, "step": 35, "action": "SWAP: P14 3→4 + P0 4→3", "src": 3, "dst": 4, "page": 14, "victim": 0, "is_swap": true, "latency": 20.0, "reward": -0.5, "upi_timer_after": 2, "node_timers_after": [0, 0, 0, 2, 2, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 7, "migration_count_total": 30, "swap_count_total": 13, "pingpong_count_total": 2}, {"file": "frames/frame_000017.png", "frame": 17, "step": 38, "action": "SWAP: P0 3→2 + P20 2→3", "src": 3, "dst": 2, "page": 0, "victim": 20, "is_swap": true, "latency": 21.0, "reward": -0.525, "upi_timer_after": 0, "node_timers_after": [0, 0, 1, 1, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 4, "migration_count_total": 32, "swap_count_total": 14, "pingpong_count_total": 2}, {"file": "frames/frame_000018.png", "frame": 18, "step": 40, "action": "SWAP: P13 4→0 + P10 0→4", "src": 4, "dst": 0, "page": 13, "victim": 10, "is_swap": true, "latency": 21.0, "reward": -0.525, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 11, "migration_count_total": 34, "swap_count_total": 15, "pingpong_count_total": 2}, {"file": "frames/frame_000019.png", "frame": 19, "step": 42, "action": "SWAP: P14 4→0 + P13 0→4", "src": 4, "dst": 0, "page": 14, "victim": 13, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 11, "migration_count_total": 36, "swap_count_total": 16, "pingpong_count_total": 3}, {"file": "frames/frame_000020.png", "frame": 20, "step": 44, "action": "SWAP: P16 5→0 + P14 0→5", "src": 5, "dst": 0, "page": 16, "victim": 14, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 0, 1], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 15, "migration_count_total": 38, "swap_count_total": 17, "pingpong_count_total": 3}, {"file": "frames/frame_000021.png", "frame": 21, "step": 46, "action": "SWAP: P1 1→4 + P15 4→1", "src": 1, "dst": 4, "page": 1, "victim": 15, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 12, "migration_count_total": 40, "swap_count_total": 18, "pingpong_count_total": 5}, {"file": "frames/frame_000022.png", "frame": 22, "step": 47, "action": "SWAP: P3 1→4 + P13 4→1", "src": 1, "dst": 4, "page": 3, "victim": 13, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 12, "migration_count_total": 42, "swap_count_total": 19, "pingpong_count_total": 6}, {"file": "frames/frame_000023.png", "frame": 23, "step": 48, "action": "SWAP: P8 1→4 + P10 4→1", "src": 1, "dst": 4, "page": 8, "victim": 10, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 12, "migration_count_total": 44, "swap_count_total": 20, "pingpong_count_total": 6}, {"file": "frames/frame_000024.png", "frame": 24, "step": 49, "action": "SWAP: P14 5→1 + P10 1→5", "src": 5, "dst": 1, "page": 14, "victim": 10, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 10, "migration_count_total": 46, "swap_count_total": 21, "pingpong_count_total": 6}, {"file": "frames/frame_000025.png", "frame": 25, "step": 50, "action": "SWAP: P17 3→4 + P8 4→3", "src": 3, "dst": 4, "page": 17, "victim": 8, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 2, "node_timers_after": [0, 0, 0, 2, 2, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 9, "migration_count_total": 48, "swap_count_total": 22, "pingpong_count_total": 6}, {"file": "frames/frame_000026.png", "frame": 26, "step": 54, "action": "SWAP: P17 4→0 + P16 0→4", "src": 4, "dst": 0, "page": 17, "victim": 16, "is_swap": true, "latency": 46.0, "reward": -1.15, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 14, "migration_count_total": 50, "swap_count_total": 23, "pingpong_count_total": 6}, {"file": "frames/frame_000027.png", "frame": 27, "step": 56, "action": "SWAP: P13 1→4 + P16 4→1", "src": 1, "dst": 4, "page": 13, "victim": 16, "is_swap": true, "latency": 31.0, "reward": -0.775, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 14, "migration_count_total": 52, "swap_count_total": 24, "pingpong_count_total": 7}, {"file": "frames/frame_000028.png", "frame": 28, "step": 58, "action": "SWAP: P14 1→4 + P24 4→1", "src": 1, "dst": 4, "page": 14, "victim": 24, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 14, "migration_count_total": 54, "swap_count_total": 25, "pingpong_count_total": 7}, {"file": "frames/frame_000029.png", "frame": 29, "step": 61, "action": "SWAP: P1 4→1 + P15 1→4", "src": 4, "dst": 1, "page": 1, "victim": 15, "is_swap": true, "latency": 27.0, "reward": -0.675, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 18, "migration_count_total": 56, "swap_count_total": 26, "pingpong_count_total": 9}, {"file": "frames/frame_000030.png", "frame": 30, "step": 62, "action": "SWAP: P16 1→4 + P19 4→1", "src": 1, "dst": 4, "page": 16, "victim": 19, "is_swap": true, "latency": 61.0, "reward": -1.525, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 16, "migration_count_total": 58, "swap_count_total": 27, "pingpong_count_total": 10}, {"file": "frames/frame_000031.png", "frame": 31, "step": 63, "action": "SWAP: P20 3→4 + P16 4→3", "src": 3, "dst": 4, "page": 20, "victim": 16, "is_swap": true, "latency": 38.0, "reward": -0.95, "upi_timer_after": 2, "node_timers_after": [0, 0, 0, 2, 2, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 14, "migration_count_total": 60, "swap_count_total": 28, "pingpong_count_total": 10}, {"file": "frames/frame_000032.png", "frame": 32, "step": 66, "action": "SWAP: P24 1→4 + P20 4→1", "src": 1, "dst": 4, "page": 24, "victim": 20, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 15, "migration_count_total": 62, "swap_count_total": 29, "pingpong_count_total": 11}, {"file": "frames/frame_000033.png", "frame": 33, "step": 67, "action": "SWAP: P1 1→4 + P15 4→1", "src": 1, "dst": 4, "page": 1, "victim": 15, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 15, "migration_count_total": 64, "swap_count_total": 30, "pingpong_count_total": 13}, {"file": "frames/frame_000034.png", "frame": 34, "step": 83, "action": "SWAP: P1 4→0 + P17 0→4", "src": 4, "dst": 0, "page": 1, "victim": 17, "is_swap": true, "latency": 28.0, "reward": -0.7, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 12, "migration_count_total": 66, "swap_count_total": 31, "pingpong_count_total": 14}, {"file": "frames/frame_000035.png", "frame": 35, "step": 85, "action": "SWAP: P23 5→0 + P1 0→5", "src": 5, "dst": 0, "page": 23, "victim": 1, "is_swap": true, "latency": 20.0, "reward": -0.5, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 0, 1], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 14, "migration_count_total": 68, "swap_count_total": 32, "pingpong_count_total": 14}, {"file": "frames/frame_000036.png", "frame": 36, "step": 87, "action": "SWAP: P15 1→4 + P17 4→1", "src": 1, "dst": 4, "page": 15, "victim": 17, "is_swap": true, "latency": 20.0, "reward": -0.5, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 13, "migration_count_total": 70, "swap_count_total": 33, "pingpong_count_total": 15}, {"file": "frames/frame_000037.png", "frame": 37, "step": 99, "action": "SWAP: P11 1→4 + P24 4→1", "src": 1, "dst": 4, "page": 11, "victim": 24, "is_swap": true, "latency": 17.0, "reward": -0.425, "upi_timer_after": 0, "node_timers_after": [0, 0, 0, 0, 0, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 13, "migration_count_total": 72, "swap_count_total": 34, "pingpong_count_total": 15}, {"file": "frames/frame_000038.png", "frame": 38, "step": 110, "action": "SWAP: P15 4→0 + P23 0→4", "src": 4, "dst": 0, "page": 15, "victim": 23, "is_swap": true, "latency": 10.0, "reward": -0.25, "upi_timer_after": 1, "node_timers_after": [1, 0, 0, 0, 1, 0], "waterlevels_after": [5, 5, 5, 3, 5, 2], "valid_action_count": 19, "migration_count_total": 74, "swap_count_total": 35, "pingpong_count_total": 15}];
+let idx = 0;
+let playing = false;
+let timer = null;
+
+const img = document.getElementById("frameImg");
+const playBtn = document.getElementById("playBtn");
+const frameSlider = document.getElementById("frameSlider");
+const speedSlider = document.getElementById("speedSlider");
+
+frameSlider.max = Math.max(0, frames.length - 1);
+
+function fmt(x, digits=4) {
+  if (typeof x !== "number") return x;
+  return x.toFixed(digits);
+}
+
+function updateView() {
+  const f = frames[idx];
+  img.src = f.file;
+  frameSlider.value = idx;
+
+  document.getElementById("frameValue").textContent = `${idx + 1} / ${frames.length}`;
+  document.getElementById("stepValue").textContent = f.step;
+  document.getElementById("actionValue").textContent = f.action;
+  document.getElementById("srcDstValue").textContent =
+    (f.src >= 0 && f.dst >= 0) ? `${f.src} → ${f.dst}` : "N/A";
+  document.getElementById("latRewardValue").textContent =
+    `latency=${fmt(f.latency, 2)}
+reward=${fmt(f.reward, 4)}`;
+  document.getElementById("waterValue").textContent = JSON.stringify(f.waterlevels_after);
+  document.getElementById("timerValue").textContent = JSON.stringify(f.node_timers_after);
+  document.getElementById("upiValue").textContent = f.upi_timer_after;
+  document.getElementById("totalsValue").textContent =
+    `valid_actions=${f.valid_action_count}
+` +
+    `migrations=${f.migration_count_total}
+` +
+    `swaps=${f.swap_count_total}
+` +
+    `pingpong=${f.pingpong_count_total}`;
+}
+
+function setPlaying(v) {
+  playing = v;
+  playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+  if (playing) scheduleNext();
+}
+
+function scheduleNext() {
+  if (!playing) return;
+  const delay = Number(speedSlider.value);
+  timer = setTimeout(() => {
+    idx = (idx + 1) % frames.length;
+    updateView();
+    scheduleNext();
+  }, delay);
+}
+
+document.getElementById("firstBtn").onclick = () => { idx = 0; updateView(); };
+document.getElementById("lastBtn").onclick = () => { idx = frames.length - 1; updateView(); };
+document.getElementById("prevBtn").onclick = () => { idx = Math.max(0, idx - 1); updateView(); };
+document.getElementById("nextBtn").onclick = () => { idx = Math.min(frames.length - 1, idx + 1); updateView(); };
+playBtn.onclick = () => setPlaying(!playing);
+
+frameSlider.oninput = () => {
+  idx = Number(frameSlider.value);
+  updateView();
+};
+
+speedSlider.oninput = () => {
+  if (playing) {
+    setPlaying(false);
+    setPlaying(true);
+  }
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    setPlaying(!playing);
+  } else if (e.key === "ArrowLeft") {
+    idx = Math.max(0, idx - 1);
+    updateView();
+  } else if (e.key === "ArrowRight") {
+    idx = Math.min(frames.length - 1, idx + 1);
+    updateView();
+  }
+});
+
+updateView();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+13243 18027 selected cpu0
+13274 2487 selected cpu1

@@ -1,0 +1,4 @@
+/usr/bin/cc -fPIC   -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=gnu99 -fno-unwind-tables -O3 -g3  -O2     -fno-stack-protector  -Xlinker -z -Xlinker now -fPIC -shared -lgcc -Wl,--hash-style=both -Xlinker -T -Xlinker "/home/patata0717/LINUX/gapbs/DR_Source/build/api/samples/modxfer_app2lib.ldscript" -Wl,--hash-style=both -shared -Wl,-soname,libmodxfer_app2lib.so -o ../bin/libmodxfer_app2lib.so CMakeFiles/modxfer_app2lib.dir/modxfer_app2lib.c.o  ../../ext/lib64/release/libdrmgr.so ../../ext/lib64/release/libdrcontainers.a ../../lib64/release/libdynamorio.so 
+/usr/bin/objcopy --only-keep-debug ../bin/libmodxfer_app2lib.so ../bin/libmodxfer_app2lib.so.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin/libmodxfer_app2lib.so.debug ../bin/libmodxfer_app2lib.so
+/usr/bin/strip -g -x ../bin/libmodxfer_app2lib.so

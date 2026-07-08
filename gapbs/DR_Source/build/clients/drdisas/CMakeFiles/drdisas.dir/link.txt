@@ -1,0 +1,4 @@
+/usr/bin/c++  -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=c++11 -O3 -g3  -DX64   -DX64 -Wl,--hash-style=both  CMakeFiles/drdisas.dir/drdisas.cpp.o  -o ../bin64/drdisas  ../../lib64/libdrdecode.a ../../lib64/libdrlibc.a 
+/usr/bin/objcopy --only-keep-debug ../bin64/drdisas ../bin64/drdisas.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin64/drdisas.debug ../bin64/drdisas
+/usr/bin/strip -g -x ../bin64/drdisas

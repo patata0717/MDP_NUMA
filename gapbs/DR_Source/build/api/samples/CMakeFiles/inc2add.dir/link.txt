@@ -1,0 +1,4 @@
+/usr/bin/cc -fPIC   -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=gnu99 -fno-unwind-tables -O3 -g3  -O2     -fno-stack-protector  -Xlinker -z -Xlinker now -fPIC -shared -lgcc -Wl,--hash-style=both -Xlinker -T -Xlinker "/home/patata0717/LINUX/gapbs/DR_Source/build/api/samples/inc2add.ldscript" -Wl,--hash-style=both -shared -Wl,-soname,libinc2add.so -o ../bin/libinc2add.so CMakeFiles/inc2add.dir/inc2add.c.o  ../../ext/lib64/release/libdrreg.so ../../ext/lib64/release/libdrmgr.so ../../ext/lib64/release/libdrcontainers.a ../../lib64/release/libdynamorio.so 
+/usr/bin/objcopy --only-keep-debug ../bin/libinc2add.so ../bin/libinc2add.so.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin/libinc2add.so.debug ../bin/libinc2add.so
+/usr/bin/strip -g -x ../bin/libinc2add.so

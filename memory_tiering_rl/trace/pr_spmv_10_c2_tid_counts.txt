@@ -1,0 +1,2 @@
+14974 18144 selected cpu0
+14975 2461 selected cpu1

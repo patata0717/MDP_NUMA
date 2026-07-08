@@ -1,0 +1,4 @@
+running TAG=locality_smoke_linux_r0_t0_2cpu_2mem_4node SCALE=20 OMP_THREADS=4
+Thu Jun 25 01:09:42 UTC 2026
+done
+Thu Jun 25 01:10:13 UTC 2026

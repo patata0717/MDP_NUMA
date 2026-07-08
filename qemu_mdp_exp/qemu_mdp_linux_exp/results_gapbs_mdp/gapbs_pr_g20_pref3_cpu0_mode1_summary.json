@@ -1,0 +1,111 @@
+{
+  "tag": "gapbs_pr_g20_pref3_cpu0_mode1",
+  "cmd": "OMP_NUM_THREADS=2 numactl --preferred=3 --physcpubind=0-1 /root/mdp_exp/run_gapbs_env.sh /mnt/hostshare/shared_gapbs/gapbs/pr -g 20 -n 5",
+  "returncode": 0,
+  "runtime_sec": 17.310165882110596,
+  "reward_total": -17.310165882110596,
+  "numa_balancing_mode": "1",
+  "vmstat_before": {
+    "numa_hit": 793430,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 524330,
+    "numa_other": 269102,
+    "numa_pte_updates": 110105,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 93731,
+    "numa_hint_faults_local": 75475,
+    "numa_pages_migrated": 18247
+  },
+  "vmstat_after": {
+    "numa_hit": 900993,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 524662,
+    "numa_other": 376333,
+    "numa_pte_updates": 110105,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 93731,
+    "numa_hint_faults_local": 75475,
+    "numa_pages_migrated": 18247
+  },
+  "vmstat_delta_total": {
+    "numa_hit": 107563,
+    "numa_miss": 0,
+    "numa_foreign": 0,
+    "numa_interleave": 0,
+    "numa_local": 332,
+    "numa_other": 107231,
+    "numa_pte_updates": 0,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 0,
+    "numa_hint_faults_local": 0,
+    "numa_pages_migrated": 0
+  },
+  "topology": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpulist": {
+      "0": "0-1",
+      "1": "2-3",
+      "2": "",
+      "3": ""
+    },
+    "distance": {
+      "0": [
+        10,
+        21,
+        17,
+        32
+      ],
+      "1": [
+        21,
+        10,
+        28,
+        32
+      ],
+      "2": [
+        17,
+        28,
+        10,
+        28
+      ],
+      "3": [
+        32,
+        32,
+        28,
+        10
+      ]
+    },
+    "has_cpu": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 0
+    },
+    "is_memory_only": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "bench_log": "gapbs_pr_g20_pref3_cpu0_mode1_bench.log",
+  "bench_log_tail": [
+    "Generate Time:       3.54109",
+    "Build Time:          2.47959",
+    "Graph has 1048576 nodes and 15699691 undirected edges for degree: 14",
+    "Trial Time:          1.84911",
+    "Trial Time:          1.82227",
+    "Trial Time:          1.74283",
+    "Trial Time:          1.74010",
+    "Trial Time:          1.73488",
+    "Average Time:        1.77784"
+  ]
+}

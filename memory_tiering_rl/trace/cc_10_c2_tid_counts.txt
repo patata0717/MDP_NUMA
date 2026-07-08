@@ -1,0 +1,2 @@
+12335 18086 selected cpu0
+12343 2532 selected cpu1

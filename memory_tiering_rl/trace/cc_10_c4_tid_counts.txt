@@ -1,0 +1,4 @@
+12760 17665 selected cpu0
+12792 1268 selected cpu2
+12791 1049 selected cpu1
+12793 887 selected cpu3

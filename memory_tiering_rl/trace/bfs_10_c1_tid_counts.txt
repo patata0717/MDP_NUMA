@@ -1,0 +1,1 @@
+11254 20400 selected cpu0

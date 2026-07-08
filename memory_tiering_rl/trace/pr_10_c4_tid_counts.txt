@@ -1,0 +1,4 @@
+14521 17421 selected cpu0
+14524 1236 selected cpu2
+14525 1187 selected cpu3
+14523 1002 selected cpu1

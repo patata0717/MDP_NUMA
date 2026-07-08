@@ -1,0 +1,4 @@
+/usr/bin/cc -fPIC   -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=gnu99 -fno-unwind-tables -O3 -g3  -O2     -fno-stack-protector  -Xlinker -z -Xlinker now -fPIC -shared -lgcc -Wl,--hash-style=both -Xlinker -T -Xlinker "/home/patata0717/LINUX/gapbs/DR_Source/build/api/samples/empty.ldscript" -Wl,--hash-style=both -shared -Wl,-soname,libempty.so -o ../bin/libempty.so CMakeFiles/empty.dir/empty.c.o  ../../lib64/release/libdynamorio.so 
+/usr/bin/objcopy --only-keep-debug ../bin/libempty.so ../bin/libempty.so.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin/libempty.so.debug ../bin/libempty.so
+/usr/bin/strip -g -x ../bin/libempty.so

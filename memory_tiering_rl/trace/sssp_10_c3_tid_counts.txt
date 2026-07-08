@@ -1,0 +1,3 @@
+16103 19809 selected cpu0
+16104 3461 selected cpu1
+16105 2582 selected cpu2

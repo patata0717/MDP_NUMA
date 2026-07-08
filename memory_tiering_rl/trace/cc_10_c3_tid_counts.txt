@@ -1,0 +1,3 @@
+12537 18039 selected cpu0
+12539 1577 selected cpu2
+12538 1129 selected cpu1

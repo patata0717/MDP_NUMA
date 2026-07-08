@@ -1,0 +1,1 @@
+root=/dev/vda1 rw rootwait console=ttyS0 systemd.unit=multi-user.target numa_balancing=enable

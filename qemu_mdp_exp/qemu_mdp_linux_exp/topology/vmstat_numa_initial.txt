@@ -1,0 +1,11 @@
+numa_hit 309057
+numa_miss 2
+numa_foreign 2
+numa_interleave 621
+numa_local 308464
+numa_other 595
+numa_pte_updates 1002
+numa_huge_pte_updates 0
+numa_hint_faults 321
+numa_hint_faults_local 50
+numa_pages_migrated 271

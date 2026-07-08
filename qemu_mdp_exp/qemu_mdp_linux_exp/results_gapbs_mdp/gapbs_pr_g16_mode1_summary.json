@@ -1,0 +1,107 @@
+{
+  "tag": "gapbs_pr_g16_mode1",
+  "cmd": "/root/mdp_exp/run_gapbs_env.sh /mnt/hostshare/shared_gapbs/gapbs/pr -g 16 -n 1",
+  "returncode": 0,
+  "runtime_sec": 1.0479917526245117,
+  "reward_total": -1.0479917526245117,
+  "numa_balancing_mode": "1",
+  "vmstat_before": {
+    "numa_hit": 345737,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 344704,
+    "numa_other": 1035,
+    "numa_pte_updates": 2463,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 1537,
+    "numa_hint_faults_local": 911,
+    "numa_pages_migrated": 625
+  },
+  "vmstat_after": {
+    "numa_hit": 352912,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 351879,
+    "numa_other": 1035,
+    "numa_pte_updates": 2463,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 1537,
+    "numa_hint_faults_local": 911,
+    "numa_pages_migrated": 625
+  },
+  "vmstat_delta_total": {
+    "numa_hit": 7175,
+    "numa_miss": 0,
+    "numa_foreign": 0,
+    "numa_interleave": 0,
+    "numa_local": 7175,
+    "numa_other": 0,
+    "numa_pte_updates": 0,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 0,
+    "numa_hint_faults_local": 0,
+    "numa_pages_migrated": 0
+  },
+  "topology": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpulist": {
+      "0": "0-1",
+      "1": "2-3",
+      "2": "",
+      "3": ""
+    },
+    "distance": {
+      "0": [
+        10,
+        21,
+        17,
+        32
+      ],
+      "1": [
+        21,
+        10,
+        28,
+        32
+      ],
+      "2": [
+        17,
+        28,
+        10,
+        28
+      ],
+      "3": [
+        32,
+        32,
+        28,
+        10
+      ]
+    },
+    "has_cpu": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 0
+    },
+    "is_memory_only": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "bench_log": "gapbs_pr_g16_mode1_bench.log",
+  "bench_log_tail": [
+    "Generate Time:       0.09628",
+    "Build Time:          0.15122",
+    "Graph has 65536 nodes and 909646 undirected edges for degree: 13",
+    "Trial Time:          0.07452",
+    "Average Time:        0.07452"
+  ]
+}

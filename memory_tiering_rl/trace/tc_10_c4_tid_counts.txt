@@ -1,0 +1,4 @@
+17425 18275 selected cpu0
+17428 2121 selected cpu2
+17427 1735 selected cpu1
+17429 1328 selected cpu3

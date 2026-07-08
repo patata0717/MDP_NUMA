@@ -1,0 +1,4 @@
+11897 17752 selected cpu0
+11928 1254 selected cpu1
+11929 1148 selected cpu2
+11930 934 selected cpu3

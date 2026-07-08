@@ -1,0 +1,33 @@
+Node 1 MemTotal:        2063936 kB
+Node 1 MemFree:         1951972 kB
+Node 1 MemUsed:          111964 kB
+Node 1 SwapCached:            0 kB
+Node 1 Active:            20072 kB
+Node 1 Inactive:          72428 kB
+Node 1 Active(anon):        212 kB
+Node 1 Inactive(anon):    13984 kB
+Node 1 Active(file):      19860 kB
+Node 1 Inactive(file):    58444 kB
+Node 1 Unevictable:           0 kB
+Node 1 Mlocked:               0 kB
+Node 1 Dirty:                 4 kB
+Node 1 Writeback:             0 kB
+Node 1 FilePages:         78600 kB
+Node 1 Mapped:            16192 kB
+Node 1 AnonPages:         13900 kB
+Node 1 Shmem:               296 kB
+Node 1 KernelStack:        1008 kB
+Node 1 PageTables:          664 kB
+Node 1 SecPageTables:         0 kB
+Node 1 NFS_Unstable:          0 kB
+Node 1 Bounce:                0 kB
+Node 1 WritebackTmp:          0 kB
+Node 1 KReclaimable:       5004 kB
+Node 1 Slab:               9904 kB
+Node 1 SReclaimable:       5004 kB
+Node 1 SUnreclaim:         4900 kB
+Node 1 GPUActive:             0 kB
+Node 1 GPUReclaim:            0 kB
+Node 1 HugePages_Total:     0
+Node 1 HugePages_Free:      0
+Node 1 HugePages_Surp:      0

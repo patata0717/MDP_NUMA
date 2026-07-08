@@ -1,0 +1,4 @@
+15388 17555 selected cpu0
+15396 1231 selected cpu1
+15398 1192 selected cpu3
+15397 871 selected cpu2

@@ -1,0 +1,33 @@
+Node 3 MemTotal:        1030332 kB
+Node 3 MemFree:         1023244 kB
+Node 3 MemUsed:            7088 kB
+Node 3 SwapCached:            0 kB
+Node 3 Active:              528 kB
+Node 3 Inactive:              0 kB
+Node 3 Active(anon):          0 kB
+Node 3 Inactive(anon):        0 kB
+Node 3 Active(file):        528 kB
+Node 3 Inactive(file):        0 kB
+Node 3 Unevictable:           0 kB
+Node 3 Mlocked:               0 kB
+Node 3 Dirty:                 0 kB
+Node 3 Writeback:             0 kB
+Node 3 FilePages:           528 kB
+Node 3 Mapped:                0 kB
+Node 3 AnonPages:             0 kB
+Node 3 Shmem:                 0 kB
+Node 3 KernelStack:          16 kB
+Node 3 PageTables:            4 kB
+Node 3 SecPageTables:         0 kB
+Node 3 NFS_Unstable:          0 kB
+Node 3 Bounce:                0 kB
+Node 3 WritebackTmp:          0 kB
+Node 3 KReclaimable:          0 kB
+Node 3 Slab:               2196 kB
+Node 3 SReclaimable:          0 kB
+Node 3 SUnreclaim:         2196 kB
+Node 3 GPUActive:             0 kB
+Node 3 GPUReclaim:            0 kB
+Node 3 HugePages_Total:     0
+Node 3 HugePages_Free:      0
+Node 3 HugePages_Surp:      0

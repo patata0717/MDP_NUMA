@@ -1,0 +1,310 @@
+{
+  "generation": 2,
+  "candidate": 1,
+  "tag": "gen02_cand01",
+  "theta": [
+    286.3277537110555,
+    335.82548362279266,
+    191.6122186026722,
+    -10.34040506284397,
+    -7.021532279480892,
+    6.7879327851903675,
+    -1.3785091408277523,
+    -202.3912725835903,
+    -223.6031087238197,
+    85.94427860383239,
+    -9.498716633340102,
+    120.8673981767545,
+    299.4817836349441,
+    -127.31827968891277,
+    -145.16048850499186,
+    -2.8479601995530697
+  ],
+  "weight_names": [
+    "bias",
+    "linux_target_bonus",
+    "cpu_local_bonus",
+    "dst_free_weight",
+    "dst_used_weight",
+    "src_used_weight",
+    "distance_weight",
+    "tier_rank_weight",
+    "memory_only_weight",
+    "promote_weight",
+    "scan_to_fault_weight",
+    "same_cpu_domain_weight",
+    "dst_tier0_weight",
+    "dst_tier1_weight",
+    "dst_tier2plus_weight",
+    "reserved_hotcold_weight"
+  ],
+  "reward": -9.025628049616074,
+  "runtime_geomean_over_topologies": 9.025628049616074,
+  "topology_records": [
+    {
+      "topology": "t0_2cpu_2mem_4node",
+      "tag": "gen02_cand01_t0_2cpu_2mem_4node",
+      "reward": -9.330599791821932,
+      "runtime_geomean": 9.330599791821932,
+      "runtimes": {
+        "bc": 7.230169773101807,
+        "bfs": 8.23562502861023,
+        "cc": 7.2001965045928955,
+        "cc_sv": 9.262213945388794,
+        "pr": 11.35641098022461,
+        "pr_spmv": 11.347673177719116,
+        "sssp": 7.270075559616089,
+        "tc": 15.44135594367981
+      },
+      "failed": [],
+      "qemu_finished": true,
+      "qemu_returncode": 0
+    },
+    {
+      "topology": "t1_4cpu_nodes_4dram",
+      "tag": "gen02_cand01_t1_4cpu_nodes_4dram",
+      "reward": -7.661963788162535,
+      "runtime_geomean": 7.661963788162535,
+      "runtimes": {
+        "bc": 6.210055589675903,
+        "bfs": 5.174389600753784,
+        "cc": 6.226611375808716,
+        "cc_sv": 6.201764345169067,
+        "pr": 10.332388639450073,
+        "pr_spmv": 10.312607049942017,
+        "sssp": 6.20847487449646,
+        "tc": 14.469215869903564
+      },
+      "failed": [],
+      "qemu_finished": true,
+      "qemu_returncode": 0
+    },
+    {
+      "topology": "t2_3cpu_2mem_5node",
+      "tag": "gen02_cand01_t2_3cpu_2mem_5node",
+      "reward": -10.28448713042896,
+      "runtime_geomean": 10.28448713042896,
+      "runtimes": {
+        "bc": 8.212219476699829,
+        "bfs": 8.2504723072052,
+        "cc": 9.208051919937134,
+        "cc_sv": 10.251082181930542,
+        "pr": 12.249441146850586,
+        "pr_spmv": 12.221373319625854,
+        "sssp": 9.174762964248657,
+        "tc": 14.247974872589111
+      },
+      "failed": [],
+      "qemu_finished": true,
+      "qemu_returncode": 0
+    }
+  ],
+  "failed": [],
+  "confirmed": true,
+  "confirmation_repeats": [
+    {
+      "repeat": 0,
+      "topology_records": [
+        {
+          "topology": "t0_2cpu_2mem_4node",
+          "tag": "gen02_cand01_t0_2cpu_2mem_4node",
+          "reward": -9.330599791821932,
+          "runtime_geomean": 9.330599791821932,
+          "runtimes": {
+            "bc": 7.230169773101807,
+            "bfs": 8.23562502861023,
+            "cc": 7.2001965045928955,
+            "cc_sv": 9.262213945388794,
+            "pr": 11.35641098022461,
+            "pr_spmv": 11.347673177719116,
+            "sssp": 7.270075559616089,
+            "tc": 15.44135594367981
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t1_4cpu_nodes_4dram",
+          "tag": "gen02_cand01_t1_4cpu_nodes_4dram",
+          "reward": -7.661963788162535,
+          "runtime_geomean": 7.661963788162535,
+          "runtimes": {
+            "bc": 6.210055589675903,
+            "bfs": 5.174389600753784,
+            "cc": 6.226611375808716,
+            "cc_sv": 6.201764345169067,
+            "pr": 10.332388639450073,
+            "pr_spmv": 10.312607049942017,
+            "sssp": 6.20847487449646,
+            "tc": 14.469215869903564
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t2_3cpu_2mem_5node",
+          "tag": "gen02_cand01_t2_3cpu_2mem_5node",
+          "reward": -10.28448713042896,
+          "runtime_geomean": 10.28448713042896,
+          "runtimes": {
+            "bc": 8.212219476699829,
+            "bfs": 8.2504723072052,
+            "cc": 9.208051919937134,
+            "cc_sv": 10.251082181930542,
+            "pr": 12.249441146850586,
+            "pr_spmv": 12.221373319625854,
+            "sssp": 9.174762964248657,
+            "tc": 14.247974872589111
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        }
+      ],
+      "runtime_geomean_over_topologies": 9.025628049616074,
+      "reward": -9.025628049616074,
+      "source": "screening"
+    },
+    {
+      "repeat": 1,
+      "topology_records": [
+        {
+          "topology": "t0_2cpu_2mem_4node",
+          "tag": "gen02_cand01_confirm_r1_t0_2cpu_2mem_4node",
+          "reward": -8.683254402373668,
+          "runtime_geomean": 8.683254402373668,
+          "runtimes": {
+            "bc": 9.268553733825684,
+            "bfs": 6.185187101364136,
+            "cc": 7.212983846664429,
+            "cc_sv": 6.199261665344238,
+            "pr": 11.316410541534424,
+            "pr_spmv": 12.424247026443481,
+            "sssp": 6.209110498428345,
+            "tc": 14.442164897918701
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t1_4cpu_nodes_4dram",
+          "tag": "gen02_cand01_confirm_r1_t1_4cpu_nodes_4dram",
+          "reward": -8.43145014839997,
+          "runtime_geomean": 8.43145014839997,
+          "runtimes": {
+            "bc": 6.2231011390686035,
+            "bfs": 6.187173843383789,
+            "cc": 6.228133678436279,
+            "cc_sv": 7.235578775405884,
+            "pr": 11.34984302520752,
+            "pr_spmv": 12.388958215713501,
+            "sssp": 7.235462188720703,
+            "tc": 14.467613935470581
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t2_3cpu_2mem_5node",
+          "tag": "gen02_cand01_confirm_r1_t2_3cpu_2mem_5node",
+          "reward": -9.000649991156711,
+          "runtime_geomean": 9.000649991156711,
+          "runtimes": {
+            "bc": 7.162008762359619,
+            "bfs": 8.16912055015564,
+            "cc": 6.154874086380005,
+            "cc_sv": 7.169711589813232,
+            "pr": 11.241984367370605,
+            "pr_spmv": 11.238462924957275,
+            "sssp": 7.2048351764678955,
+            "tc": 18.32677435874939
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        }
+      ],
+      "runtime_geomean_over_topologies": 8.70200960757344,
+      "reward": -8.70200960757344
+    },
+    {
+      "repeat": 2,
+      "topology_records": [
+        {
+          "topology": "t0_2cpu_2mem_4node",
+          "tag": "gen02_cand01_confirm_r2_t0_2cpu_2mem_4node",
+          "reward": -8.44753015479879,
+          "runtime_geomean": 8.44753015479879,
+          "runtimes": {
+            "bc": 6.187948226928711,
+            "bfs": 7.163543462753296,
+            "cc": 6.174368858337402,
+            "cc_sv": 9.264548063278198,
+            "pr": 10.312140941619873,
+            "pr_spmv": 10.344284772872925,
+            "sssp": 6.195171594619751,
+            "tc": 15.47547459602356
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t1_4cpu_nodes_4dram",
+          "tag": "gen02_cand01_confirm_r2_t1_4cpu_nodes_4dram",
+          "reward": -8.033697721502156,
+          "runtime_geomean": 8.033697721502156,
+          "runtimes": {
+            "bc": 7.274060010910034,
+            "bfs": 5.181804895401001,
+            "cc": 5.1790289878845215,
+            "cc_sv": 7.243263483047485,
+            "pr": 10.338796854019165,
+            "pr_spmv": 11.347830295562744,
+            "sssp": 7.241659641265869,
+            "tc": 14.44316554069519
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        },
+        {
+          "topology": "t2_3cpu_2mem_5node",
+          "tag": "gen02_cand01_confirm_r2_t2_3cpu_2mem_5node",
+          "reward": -9.220505394378472,
+          "runtime_geomean": 9.220505394378472,
+          "runtimes": {
+            "bc": 7.1654253005981445,
+            "bfs": 8.213088035583496,
+            "cc": 6.129644393920898,
+            "cc_sv": 7.176268815994263,
+            "pr": 12.324214220046997,
+            "pr_spmv": 12.325759887695312,
+            "sssp": 9.173490524291992,
+            "tc": 14.482642889022827
+          },
+          "failed": [],
+          "qemu_finished": true,
+          "qemu_returncode": 0
+        }
+      ],
+      "runtime_geomean_over_topologies": 8.553292445962391,
+      "reward": -8.553292445962391
+    }
+  ],
+  "robust_valid_count": 3,
+  "robust_runtime_geomean_values": [
+    9.025628049616074,
+    8.70200960757344,
+    8.553292445962391
+  ],
+  "robust_runtime_geomean_mean": 8.760310034383968,
+  "robust_runtime_geomean_stdev": 0.2415045246873017,
+  "robust_score_mean_plus_penalty_stdev": 8.881062296727618,
+  "robust_stdev_penalty": 0.5,
+  "robust_reward": -8.881062296727618
+}

@@ -1,0 +1,3 @@
+15171 17605 selected cpu0
+15173 1732 selected cpu2
+15172 1397 selected cpu1

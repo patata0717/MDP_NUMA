@@ -1,0 +1,52 @@
+{
+  "input_file": "/home/patata0717/LINUX/gapbs/DR_Source/build/final_rl_sequence.txt",
+  "prefix": "bfs_10_c4",
+  "cores": 4,
+  "tid_policy": "top",
+  "all_tid_counts": [
+    {
+      "tid": 11897,
+      "count": 17752
+    },
+    {
+      "tid": 11928,
+      "count": 1254
+    },
+    {
+      "tid": 11929,
+      "count": 1148
+    },
+    {
+      "tid": 11930,
+      "count": 934
+    }
+  ],
+  "selected_tids": [
+    11897,
+    11928,
+    11929,
+    11930
+  ],
+  "tid_to_cpu": {
+    "11897": 0,
+    "11928": 1,
+    "11929": 2,
+    "11930": 3
+  },
+  "sequence_length": 21088,
+  "unique_pages": 628,
+  "page_id_mode": "squashed_dense",
+  "active_misses_per_cpu": [
+    17752,
+    1254,
+    1148,
+    934
+  ],
+  "missing_cpu_streams": [],
+  "output_files": [
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bfs_10_c4_cpu0.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bfs_10_c4_cpu1.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bfs_10_c4_cpu2.txt",
+    "/home/patata0717/LINUX/gapbs/../memory_tiering_rl/trace/bfs_10_c4_cpu3.txt"
+  ]
+}

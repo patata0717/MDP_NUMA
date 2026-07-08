@@ -1,0 +1,4 @@
+/usr/bin/cc -fPIC   -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=gnu99 -fno-unwind-tables -O3 -g3  -O2     -fno-stack-protector  -Xlinker -z -Xlinker now -fPIC -shared -lgcc -Wl,--hash-style=both -Xlinker -T -Xlinker "/home/patata0717/LINUX/gapbs/DR_Source/build/api/samples/bbbuf.ldscript" -Wl,--hash-style=both -shared -Wl,-soname,libbbbuf.so -o ../bin/libbbbuf.so CMakeFiles/bbbuf.dir/bbbuf.c.o  ../../ext/lib64/release/libdrx.so ../../ext/lib64/release/libdrreg.so ../../ext/lib64/release/libdrmgr.so ../../ext/lib64/release/libdrcontainers.a ../../lib64/release/libdynamorio.so 
+/usr/bin/objcopy --only-keep-debug ../bin/libbbbuf.so ../bin/libbbbuf.so.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin/libbbbuf.so.debug ../bin/libbbbuf.so
+/usr/bin/strip -g -x ../bin/libbbbuf.so

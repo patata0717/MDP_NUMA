@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "capacity_per_node": 5,
+    "cpu0": "cpu0_ex.txt",
+    "cpu1": "cpu1_ex.txt",
+    "episode_len": 120,
+    "experiment_dir": "/home/patata0717/LINUX/memory_tiering_rl/experiments/smoke_feature_small_full_seed0",
+    "feature_set": "full",
+    "model_zip": "/home/patata0717/LINUX/memory_tiering_rl/experiments/smoke_feature_small_full_seed0/model.zip",
+    "name": "smoke_feature_small_full_seed0",
+    "preset": "small",
+    "seed": 0,
+    "timesteps": 50000,
+    "trace_csv": "/home/patata0717/LINUX/memory_tiering_rl/experiments/smoke_feature_small_full_seed0/migration_trace.csv",
+    "trace_log": "/home/patata0717/LINUX/memory_tiering_rl/experiments/smoke_feature_small_full_seed0/migration_trace.log",
+    "train_stdout_log": "/home/patata0717/LINUX/memory_tiering_rl/experiments/smoke_feature_small_full_seed0/train_stdout.log",
+    "waterlevel_player": ""
+  },
+  "greedy_benefit_baseline": {
+    "avg_latency": 23.658333,
+    "avg_masked_actions": 28.725,
+    "avg_valid_actions": 2.275,
+    "idle_ratio": 0.558333,
+    "invalid_count": 0.0,
+    "migration_count": 103.0,
+    "pingpong_count": 10.0,
+    "pingpong_per_migration": 0.097087,
+    "resource_busy_ratio": 0.358333,
+    "swap_count": 50.0,
+    "total_latency": 2839.0,
+    "total_reward": -70.975,
+    "upi_busy_ratio": 0.308333
+  },
+  "improvement_summary": {
+    "vs_greedy": -0.28,
+    "vs_no_migration": 24.76
+  },
+  "no_migration_baseline": {
+    "avg_latency": 31.533333,
+    "avg_masked_actions": 13.666667,
+    "avg_valid_actions": 17.333333,
+    "idle_ratio": 1.0,
+    "invalid_count": 0.0,
+    "migration_count": 0.0,
+    "pingpong_count": 0.0,
+    "pingpong_per_migration": 0.0,
+    "resource_busy_ratio": 0.0,
+    "swap_count": 0.0,
+    "total_latency": 3784.0,
+    "total_reward": -94.6,
+    "upi_busy_ratio": 0.0
+  },
+  "ppo_deterministic_evaluation": {
+    "avg_latency": 23.725,
+    "avg_masked_actions": 28.35,
+    "avg_valid_actions": 2.65,
+    "idle_ratio": 0.516667,
+    "invalid_count": 0.0,
+    "migration_count": 113.0,
+    "pingpong_count": 16.0,
+    "pingpong_per_migration": 0.141593,
+    "resource_busy_ratio": 0.375,
+    "swap_count": 55.0,
+    "total_latency": 2847.0,
+    "total_reward": -71.175,
+    "upi_busy_ratio": 0.333333
+  }
+}

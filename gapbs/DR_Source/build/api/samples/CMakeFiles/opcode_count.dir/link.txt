@@ -1,0 +1,4 @@
+/usr/bin/c++ -fPIC   -fno-strict-aliasing -funsigned-char -fno-stack-protector -fvisibility=internal  -std=c++11 -O3 -g3  -O2     -fno-stack-protector  -Xlinker -z -Xlinker now -fPIC -shared -lgcc -Wl,--hash-style=both -Xlinker -T -Xlinker "/home/patata0717/LINUX/gapbs/DR_Source/build/api/samples/opcode_count.ldscript" -Wl,--hash-style=both -shared -Wl,-soname,libopcode_count.so -o ../bin/libopcode_count.so CMakeFiles/opcode_count.dir/opcode_count.cpp.o  ../../ext/lib64/release/libdrx.so ../../ext/lib64/release/libdrreg.so ../../ext/lib64/release/libdrmgr.so ../../ext/lib64/release/libdrcontainers.a ../../lib64/release/libdynamorio.so 
+/usr/bin/objcopy --only-keep-debug ../bin/libopcode_count.so ../bin/libopcode_count.so.debug
+/usr/bin/objcopy --add-gnu-debuglink=../bin/libopcode_count.so.debug ../bin/libopcode_count.so
+/usr/bin/strip -g -x ../bin/libopcode_count.so

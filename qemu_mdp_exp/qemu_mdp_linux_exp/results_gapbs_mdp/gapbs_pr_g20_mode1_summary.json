@@ -1,0 +1,111 @@
+{
+  "tag": "gapbs_pr_g20_mode1",
+  "cmd": "OMP_NUM_THREADS=4 /root/mdp_exp/run_gapbs_env.sh /mnt/hostshare/shared_gapbs/gapbs/pr -g 20 -n 5",
+  "returncode": 0,
+  "runtime_sec": 12.344891786575317,
+  "reward_total": -12.344891786575317,
+  "numa_balancing_mode": "1",
+  "vmstat_before": {
+    "numa_hit": 451124,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 396239,
+    "numa_other": 54887,
+    "numa_pte_updates": 20172,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 11659,
+    "numa_hint_faults_local": 6698,
+    "numa_pages_migrated": 4958
+  },
+  "vmstat_after": {
+    "numa_hit": 572087,
+    "numa_miss": 2,
+    "numa_foreign": 2,
+    "numa_interleave": 1211,
+    "numa_local": 517202,
+    "numa_other": 54887,
+    "numa_pte_updates": 110105,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 93730,
+    "numa_hint_faults_local": 75474,
+    "numa_pages_migrated": 18247
+  },
+  "vmstat_delta_total": {
+    "numa_hit": 120963,
+    "numa_miss": 0,
+    "numa_foreign": 0,
+    "numa_interleave": 0,
+    "numa_local": 120963,
+    "numa_other": 0,
+    "numa_pte_updates": 89933,
+    "numa_huge_pte_updates": 0,
+    "numa_hint_faults": 82071,
+    "numa_hint_faults_local": 68776,
+    "numa_pages_migrated": 13289
+  },
+  "topology": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpulist": {
+      "0": "0-1",
+      "1": "2-3",
+      "2": "",
+      "3": ""
+    },
+    "distance": {
+      "0": [
+        10,
+        21,
+        17,
+        32
+      ],
+      "1": [
+        21,
+        10,
+        28,
+        32
+      ],
+      "2": [
+        17,
+        28,
+        10,
+        28
+      ],
+      "3": [
+        32,
+        32,
+        28,
+        10
+      ]
+    },
+    "has_cpu": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 0
+    },
+    "is_memory_only": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "bench_log": "gapbs_pr_g20_mode1_bench.log",
+  "bench_log_tail": [
+    "Generate Time:       2.21629",
+    "Build Time:          3.08085",
+    "Graph has 1048576 nodes and 15699691 undirected edges for degree: 14",
+    "Trial Time:          1.08014",
+    "Trial Time:          1.11668",
+    "Trial Time:          1.06169",
+    "Trial Time:          0.91412",
+    "Trial Time:          0.92458",
+    "Average Time:        1.01944"
+  ]
+}

@@ -1,0 +1,12 @@
+has_cpu
+has_generic_initiator
+has_memory
+has_normal_memory
+node0
+node1
+node2
+node3
+online
+possible
+power
+uevent

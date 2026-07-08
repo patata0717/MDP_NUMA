@@ -1,0 +1,3 @@
+17120 18464 selected cpu0
+17151 2519 selected cpu1
+17152 2127 selected cpu2

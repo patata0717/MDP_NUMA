@@ -1,0 +1,57 @@
+{
+  "topologies": [
+    {
+      "name": "t0_2cpu_2mem_4node",
+      "smp": "4,sockets=2,cores=2,threads=1",
+      "memory": "6G",
+      "nodes": [
+        {"id": 0, "cpus": "0-1", "size": "2G", "tier": 0},
+        {"id": 1, "cpus": "2-3", "size": "2G", "tier": 0},
+        {"id": 2, "cpus": null,  "size": "1G", "tier": 1},
+        {"id": 3, "cpus": null,  "size": "1G", "tier": 2}
+      ],
+      "dist": [
+        [10, 21, 17, 32],
+        [21, 10, 28, 32],
+        [17, 28, 10, 28],
+        [32, 32, 28, 10]
+      ]
+    },
+    {
+      "name": "t1_4cpu_nodes_4dram",
+      "smp": "4,sockets=4,cores=1,threads=1",
+      "memory": "6G",
+      "nodes": [
+        {"id": 0, "cpus": "0", "size": "1536M", "tier": 0},
+        {"id": 1, "cpus": "1", "size": "1536M", "tier": 0},
+        {"id": 2, "cpus": "2", "size": "1536M", "tier": 0},
+        {"id": 3, "cpus": "3", "size": "1536M", "tier": 0}
+      ],
+      "dist": [
+        [10, 16, 24, 32],
+        [16, 10, 16, 24],
+        [24, 16, 10, 16],
+        [32, 24, 16, 10]
+      ]
+    },
+    {
+      "name": "t2_3cpu_2mem_5node",
+      "smp": "6,sockets=3,cores=2,threads=1",
+      "memory": "8G",
+      "nodes": [
+        {"id": 0, "cpus": "0-1", "size": "2G", "tier": 0},
+        {"id": 1, "cpus": "2-3", "size": "2G", "tier": 0},
+        {"id": 2, "cpus": "4-5", "size": "2G", "tier": 0},
+        {"id": 3, "cpus": null,  "size": "1G", "tier": 1},
+        {"id": 4, "cpus": null,  "size": "1G", "tier": 2}
+      ],
+      "dist": [
+        [10, 18, 28, 20, 36],
+        [18, 10, 18, 24, 32],
+        [28, 18, 10, 20, 28],
+        [20, 24, 20, 10, 24],
+        [36, 32, 28, 24, 10]
+      ]
+    }
+  ]
+}
